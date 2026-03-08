@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Xoro.pk Store</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#0b0b0b;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px;
+background:black;
+position:sticky;
+top:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:100px 20px;
+background:linear-gradient(#000,#111);
+}
+
+.hero h1{
+font-size:48px;
+}
+
+/* PRODUCTS */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+padding:40px;
+}
+
+.card{
+background:#141414;
+border-radius:12px;
+padding:15px;
+text-align:center;
+transition:.4s;
+}
+
+.card:hover{
+transform:scale(1.05) rotateY(10deg);
+box-shadow:0 0 25px #333;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:8px;
+background:#ff2e7a;
+color:white;
+cursor:pointer;
+}
+
+/* FLOATING SHAPES */
+
+.circle{
+position:absolute;
+border-radius:50%;
+background:#1c1c1c;
+animation:float 6s infinite;
+}
+
+.c1{width:80px;height:80px;left:10%;top:20%;}
+.c2{width:60px;height:60px;left:80%;top:40%;}
+.c3{width:100px;height:100px;left:50%;top:70%;}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-40px)}
+100%{transform:translateY(0)}
+}
+
+/* CART */
+
+.cart{
+position:fixed;
+right:20px;
+bottom:20px;
+background:black;
+padding:20px;
+border-radius:10px;
+}
+
+footer{
+text-align:center;
+padding:40px;
+background:black;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+
+<nav>
+<h2>Xoro.pk</h2>
+
+<div>
+<a href="#">Home</a>
+<a href="#women">Women</a>
+<a href="#men">Men</a>
+<a href="#contact">Contact</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1>Luxury Fashion Store</h1>
+<p>Kashmiri Bangles • Trendy Accessories • Men's Collection</p>
+
+</section>
+
+<h2 style="text-align:center">Women Collection</h2>
+
+<section class="products" id="women">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1588444650700-6b0f0c5f6c30">
+<h3>Kashmiri Bangles</h3>
+<p>Rs 1999</p>
+<button onclick="addCart('Kashmiri Bangles')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1611085583191-a3b181a88401">
+<h3>Korean Earrings</h3>
+<p>Rs 999</p>
+<button onclick="addCart('Korean Earrings')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1626947346165-4c2288dadc2a">
+<h3>Pearl Hair Clips</h3>
+<p>Rs 799</p>
+<button onclick="addCart('Hair Clips')">Add to Cart</button>
+</div>
+
+</section>
+
+<h2 style="text-align:center">Men Collection</h2>
+
+<section class="products" id="men">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+<h3>Minimal Watch</h3>
+<p>Rs 3999</p>
+<button onclick="addCart('Watch')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a">
+<h3>Steel Bracelet</h3>
+<p>Rs 1499</p>
+<button onclick="addCart('Bracelet')">Add to Cart</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083">
+<h3>Sunglasses</h3>
+<p>Rs 1999</p>
+<button onclick="addCart('Sunglasses')">Add to Cart</button>
+</div>
+
+</section>
+
+<div class="cart">
+
+<h3>Cart</h3>
+
+<p id="cart-items">No items</p>
+
+<button onclick="order()">Order on WhatsApp</button>
+
+</div>
+
+<footer id="contact">
+
+<h2>Contact</h2>
+
+<p>WhatsApp: 03352024538</p>
+<p>Instagram: xoro.pk</p>
+
+</footer>
+
+<script>
+
+let cart=[]
+
+function addCart(item){
+
+cart.push(item)
+
+document.getElementById("cart-items").innerText=cart.join(", ")
+
+}
+
+function order(){
+
+let text="Hello I want to order: "+cart.join(", ")
+
+window.open("https://wa.me/923352024538?text="+encodeURIComponent(text))
+
+}
+
+</script>
+
+</body>
+</html>
